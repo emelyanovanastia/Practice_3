@@ -11,13 +11,20 @@ builder.Services.AddHttpClient<ProductClientService>(x =>
     { x.BaseAddress = new Uri("http://localhost:5255"); });
 
 
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-.AddCookie(options => //CookieAuthenticationOptions
+builder.Services.AddAuthentication("CatalogCookie")
+    .AddCookie("CatalogCookie", options =>
     {
-        options.LoginPath = new PathString("/Account/Login");
+        options.LoginPath = "/Account/Login";
+        options.AccessDeniedPath = "/Account/AccessDenied";
     });
 
 builder.Services.AddAuthorization();
+
+builder.Services.AddHttpClient("CatalogApi", client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5255/");
+});
+
 
 var app = builder.Build();
 
@@ -39,6 +46,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Products}/{action=Index}/{id?}");
+    pattern: "{controller=Account}/{action=Login}/{id?}");
 
 app.Run();

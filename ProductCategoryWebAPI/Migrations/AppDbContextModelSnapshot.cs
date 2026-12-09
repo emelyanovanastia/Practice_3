@@ -61,6 +61,29 @@ namespace ProductCategoryWebAPI.Migrations
                     b.ToTable("Products");
                 });
 
+            modelBuilder.Entity("ProductCategoryWebAPI.Models.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Login")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Users");
+                });
+
             modelBuilder.Entity("ProductCategoryWebAPI.Models.Product", b =>
                 {
                     b.HasOne("ProductCategoryWebAPI.Models.Category", "Category")

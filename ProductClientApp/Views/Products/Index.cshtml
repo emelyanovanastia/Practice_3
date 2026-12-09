@@ -34,7 +34,10 @@
             <th>Название</th>
             <th>Категория</th>
             <th>Цена</th>
-            <th>Остаток</th>
+            @if (User.IsInRole("Admin"))
+            {
+                <th>Остаток</th>
+            }
             <th></th>
         </tr>
     </thead>
@@ -48,7 +51,10 @@
                 </td>
                 <td>@(categories.FirstOrDefault(category => category.Id == item.CategoryId)?.Name ?? "—")</td>
                 <td>@item.Price.ToString("N2")</td>
-                <td>@item.Stock</td>
+                @if (User.IsInRole("Admin"))
+                {
+                     <td>@item.Stock</td>
+                }
                 <td>
                     <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-link">Изменить</a>
                     <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-link">Удалить</a>

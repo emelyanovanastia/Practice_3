@@ -1,4 +1,5 @@
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using ProductClientApp.Models;
@@ -8,6 +9,7 @@ using System.Text.Json;
 
 namespace ProductClientApp.Controllers;
 
+[Authorize]
 public class CategoriesController : Controller
 {
 
