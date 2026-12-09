@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Project Path="ProductCategoryWebAPI/ProductCategoryWebAPI.csproj" Id="b24939cf-ae41-4f6f-acc0-5f9ca1f83b6c" />
+  <Project Path="ProductClientApp/ProductClientApp.csproj" Id="92a9b7cc-6600-43ff-ae9f-490bf4fa2ae5" />
+</Solution>
