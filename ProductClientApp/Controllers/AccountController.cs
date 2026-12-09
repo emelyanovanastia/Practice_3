@@ -89,14 +89,6 @@ namespace ProductClientApp.Controllers
             return RedirectToAction(nameof(Login));
         }
 
-        //public async Task<IActionResult> Logout()
-        //{
-        //    await HttpContext.SignOutAsync();
-        //    return RedirectToAction("Index", "Products");
-        //}
-
-
-
         private async Task Authenticate(string userName, string role)
         {
             var claims = new[]
